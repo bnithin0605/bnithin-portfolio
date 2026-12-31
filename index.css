@@ -340,8 +340,15 @@ border-color:rgba(255,106,0,.6);
 background:rgba(255,106,0,.06);
 }
 
+/* ================= RESPONSIVE FULL-VIEWPORT HERO ================= */
+
 .home{
-  padding:120px 0;
+  /* Keep the first section at least one complete visible viewport tall. */
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:clamp(88px, 12vh, 120px) 0;
 }
 
 .system-status{
@@ -369,17 +376,29 @@ box-shadow:0 0 8px rgba(255,106,0,.8);
 }
 
 .hero-content{
+  width:100%;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap : 60px;
-  margin-left:130px;     /* ⭐ push content left */
-margin-right:auto;
+  gap:clamp(32px, 4vw, 60px);
+  /* Use the same centered container alignment as the other sections. */
+  margin:0 auto;
 }
 
 .hero-left{
+  flex:1 1 0;
+  min-width:0;
   max-width:600px;
-  
+}
+
+.hero-right{
+  flex:0 1 540px;
+  min-width:0;
+}
+
+.code-window{
+  width:100%;
+  max-width:540px;
 }
 
 h1{
@@ -2278,19 +2297,63 @@ animation:blink 1s infinite;
 .tag{ color:#d1d5db; }
 
 
+/* ================= TABLET / COMPACT DESKTOP HERO ================= */
+
+@media (min-width:901px) and (max-width:1100px){
+
+  .hero-content{
+    gap:32px;
+  }
+
+  .hero-left{
+    max-width:none;
+  }
+
+  .hero-cta{
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  h1{
+    font-size:clamp(42px, 5vw, 52px);
+    white-space:normal;
+  }
+
+  .code-window{
+    height:480px;
+  }
+
+}
+
 /* ================= MOBILE ================= */
 
 @media (max-width:900px){
 
+.home{
+min-height:100vh;
+min-height:100svh;
+align-items:flex-start;
+padding:100px 0 48px;
+}
+
 .hero-content{
+width:100%;
 flex-direction:column;
-margin-left:0;
-gap:50px;
+align-items:center;
+margin:0 auto;
+gap:clamp(32px, 6vh, 50px);
 }
 
 .hero-left{
-max-width:100%;
+width:100%;
+max-width:600px;
 text-align:center;
+}
+
+.hero-right{
+width:100%;
+max-width:540px;
+flex:0 1 auto;
 }
 
 .hero-cta{
@@ -2300,29 +2363,22 @@ flex-wrap:wrap;
 
 .code-window{
 width:100%;
-height:520px;     /* ⭐ fixed mobile height */
+height:520px;
 overflow:hidden;
 }
 
 .code-window pre{
-
 flex:1;
-
 min-height:0;
-min-width:0;        /* ⭐ REAL FIX */
-
+min-width:0;
 padding:28px 34px;
-
 font-family:'JetBrains Mono';
 font-size:15px;
 line-height:1.85;
-
 white-space:pre;
 overflow-x:auto;
 overflow-y:hidden;
-
 margin:0;
-
 }
 
 h1{

@@ -158,8 +158,27 @@ function timeAgo(date) {
   return "just now";
 }
 
+// The main projects have longer names, so hyphens decide the order:
+//   two or more hyphens first, then one, then none.
+// Inside each group AI projects lead, then more hyphens, then the latest update.
+const AI_WORDS = new Set([
+  "ai", "genai", "ml", "nlp", "llm", "llms", "gpt", "rag", "agent", "agents", "agentic", "multiagent",
+  "retriever", "retrieval", "embedding", "embeddings", "transformer", "transformers", "neural", "learning",
+  "vision", "chatbot", "copilot", "assistant", "prompt", "prompts", "mcp", "langchain", "langgraph"
+]);
+
+const hyphens = repo => repo.name.split("-").length - 1;
+const isAI = repo => repo.name.toLowerCase().split(/[-_.]/).some(word => AI_WORDS.has(word));
+
+function byImportance(a, b) {
+  return Math.min(hyphens(b), 2) - Math.min(hyphens(a), 2)
+    || isAI(b) - isAI(a)
+    || hyphens(b) - hyphens(a)
+    || new Date(b.pushed) - new Date(a.pushed);
+}
+
 function showRepos(repos) {
-  const items = repos.map(repo => {
+  const items = [...repos].sort(byImportance).map(repo => {
     const li = document.createElement("li");
     const link = document.createElement("a");
     const name = document.createElement("h4");

@@ -284,6 +284,12 @@ certifications.registry
       </div>
   </div>
 
+  <!-- Phones and tablets: the globe fills the screen, so offer a way on -->
+  <a class="next-section" href="#experience" aria-label="Scroll down to experience">
+    <span>scroll down</span>
+    <i data-lucide="chevron-down"></i>
+  </a>
+
 </section>
 
 <!-- ================= TIMELINE ================= -->
@@ -473,17 +479,17 @@ technologies, developing integrated hardware–software solutions.
 
 <ul class="repo-list">
 
-  <li>
-<a href="https://github.com/bnithin0605/private-telecommunication-system" target="_blank">
-<h4>private-telecommunication-system</h4>
-<span>C++ · Updated 2 years ago</span>
+<li>
+<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestrator" target="_blank">
+<h4>nlp-hybrid-retriever-orchestrator</h4>
+<span>Python · Updated 3 months ago</span>
 </a>
 </li>
 
 <li>
-<a href="https://github.com/bnithin0605/lifi-intrusion-detection-system" target="_blank">
-<h4>lifi-intrusion-detection-system</h4>
-<span>Javascript · Updated 2 years ago</span>
+<a href="https://github.com/bnithin0605/agent-orchestration-framework" target="_blank">
+<h4>agent-orchestration-framework</h4>
+<span>Python · Updated 7 months ago</span>
 </a>
 </li>
 
@@ -509,28 +515,25 @@ technologies, developing integrated hardware–software solutions.
 </li>
 
 <li>
+<a href="https://github.com/bnithin0605/lifi-intrusion-detection-system" target="_blank">
+<h4>lifi-intrusion-detection-system</h4>
+<span>Javascript · Updated 2 years ago</span>
+</a>
+</li>
+
+<li>
 <a href="https://github.com/bnithin0605/cloud-devops-playground" target="_blank">
 <h4>cloud-devops-playground</h4>
 <span>Linux · Updated 1 month ago</span>
 </a>
 </li>
 
-
-
 <li>
-<a href="https://github.com/bnithin0605/agent-orchestration-framework" target="_blank">
-<h4>agent-orchestration-framework</h4>
-<span>Python · Updated 7 months ago</span>
+<a href="https://github.com/bnithin0605/private-telecommunication-system" target="_blank">
+<h4>private-telecommunication-system</h4>
+<span>C++ · Updated 2 years ago</span>
 </a>
 </li>
-
-<li>
-<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestrator" target="_blank">
-<h4>nlp-hybrid-retriever-orchestrator</h4>
-<span>Python · Updated 3 months ago</span>
-</a>
-</li>
-
 
 </ul>
 
@@ -1531,7 +1534,31 @@ function endDrag(){
 isDragging=false;
 }
 
-document.addEventListener("mousedown",e=>startDrag(e.clientX,e.clientY));
+// Only the globe itself, plus a slim ring for its icons, can be dragged.
+// Everywhere else a swipe scrolls the page as usual.
+const GRAB_AREA = 1.2;
+
+function overGlobe(x,y){
+
+const rect = renderer.domElement.getBoundingClientRect();
+
+const point = new THREE.Vector2(
+((x - rect.left) / rect.width) * 2 - 1,
+-((y - rect.top) / rect.height) * 2 + 1
+);
+
+const ray = new THREE.Raycaster();
+ray.setFromCamera(point, camera);
+
+return ray.ray.intersectsSphere(
+new THREE.Sphere(new THREE.Vector3(0,0,0), RADIUS * GRAB_AREA)
+);
+
+}
+
+container.addEventListener("mousedown",e=>{
+if(overGlobe(e.clientX,e.clientY)) startDrag(e.clientX,e.clientY);
+});
 document.addEventListener("mousemove",e=>moveDrag(e.clientX,e.clientY));
 document.addEventListener("mouseup",endDrag);
 
@@ -1539,24 +1566,20 @@ document.addEventListener("mouseup",endDrag);
 // TOUCH SUPPORT
 //////////////////////////////////////////////////////////////
 
-document.addEventListener("touchstart", e => {
+container.addEventListener("touchstart", e => {
 
-const rect = renderer.domElement.getBoundingClientRect();
 const t = e.touches[0];
 
-const insideGlobe =
-t.clientX >= rect.left &&
-t.clientX <= rect.right &&
-t.clientY >= rect.top &&
-t.clientY <= rect.bottom;
-
-if(!insideGlobe) return;
+if(e.touches.length > 1 || !overGlobe(t.clientX , t.clientY)){
+isDragging = false;
+return;
+}
 
 startDrag(t.clientX , t.clientY);
 
 }, { passive:true });
 
-document.addEventListener("touchmove", e => {
+container.addEventListener("touchmove", e => {
 
 if(!isDragging) return;
 
@@ -1568,6 +1591,7 @@ e.preventDefault();   // ⭐ scroll blocked ONLY during drag
 
 }, { passive:false });
 
+document.addEventListener("touchcancel", endDrag);
 document.addEventListener("touchend", endDrag);
 
 //////////////////////////////////////////////////////////////
@@ -1629,7 +1653,7 @@ ray.setFromCamera(mouse, camera);
 
 const sphere = new THREE.Sphere(
 new THREE.Vector3(0,0,0),
-RADIUS * 1.25
+RADIUS * GRAB_AREA
 );
 
 if(ray.ray.intersectsSphere(sphere)){

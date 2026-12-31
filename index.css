@@ -1198,12 +1198,15 @@ color:#cbd5e1;
 
 }
 
+/* pills start just past the dot on the line, whatever their width */
 .timeline-item.left .date{
-right:-120px;
+left:calc(100% + 20px);
+white-space:nowrap;
 }
 
 .timeline-item.right .date{
-left:-120px;
+right:calc(100% + 20px);
+white-space:nowrap;
 }
 /* ================= TIMELINE END ================= */
 
@@ -1669,6 +1672,15 @@ transition:.35s;
 .terminal-output.show{
 opacity:1;
 transform:translateY(0);
+}
+
+.terminal-output.error{
+color:#ef4444;
+}
+
+.terminal-output.error a{
+text-decoration:underline;
+text-underline-offset:3px;
 }
 .dot{width:11px;height:11px;border-radius:50%;}
 .red{background:#ff5f56;}
@@ -2688,5 +2700,44 @@ body {
     min-height: 100svh;
     padding-top: 48px;
     padding-bottom: 48px;
+  }
+}
+
+/* Keep content clear of the fixed side navigation. The reserved room
+   shrinks to zero as soon as the screen is wide enough without it. */
+@media (min-width: 901px) {
+  :root {
+    --nav-room: clamp(0px, 720px - 50vw, 90px);
+    --nav-room-wide: clamp(0px, 790px - 50vw, 90px);
+  }
+
+  .hero-content {
+    padding-right: calc(20px + var(--nav-room));
+  }
+
+  .about-content,
+  #contact .contact-layout {
+    padding-right: var(--nav-room);
+  }
+
+  #experience .timeline {
+    width: calc(100% - var(--nav-room));
+  }
+
+  #projects .projects-layout {
+    padding-right: var(--nav-room-wide);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1439px) {
+  #experience .timeline {
+    margin-left: 0;
+  }
+}
+
+/* The code window gives up the space, so the three chips stay in a row */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .hero-right {
+    flex-basis: 460px;
   }
 }

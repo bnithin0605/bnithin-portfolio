@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="enhance.css">
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 </head>
@@ -162,7 +163,7 @@ stroke="currentColor" stroke-width="1.8">
         <div class="avatar-wrapper">
           <div class="avatar">
             <span class="arc arc-orange"></span>
-            <img src="assets/p2.jpg" alt="Nithin">
+            <img src="assets/headshot.jpg" alt="Nithin">
           </div>
         </div>
 
@@ -494,8 +495,8 @@ technologies, developing integrated hardware–software solutions.
 </li>
 
 <li>
-<a href="https://github.com/bnithin0605/djnago-courier-management-system" target="_blank">
-<h4>djnago-courier-management-system</h4>
+<a href="https://github.com/bnithin0605/django-courier-management-system" target="_blank">
+<h4>django-courier-management-system</h4>
 <span>Django · Updated 2 years ago</span>
 </a>
 </li>
@@ -524,8 +525,8 @@ technologies, developing integrated hardware–software solutions.
 </li>
 
 <li>
-<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestration" target="_blank">
-<h4>nlp-hybrid-retriever-orchestration</h4>
+<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestrator" target="_blank">
+<h4>nlp-hybrid-retriever-orchestrator</h4>
 <span>Python · Updated 3 months ago</span>
 </a>
 </li>
@@ -612,8 +613,8 @@ AI middleware orchestration framework enabling prompt-driven creation and coordi
 <div class="project-card">
 
 <div class="project-header">
-<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestration" target="_blank">
-<h4><i data-lucide="book-open" class="project-repo-icon"></i>nlp-hybrid-retriever-orchestration</h4>
+<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestrator" target="_blank">
+<h4><i data-lucide="book-open" class="project-repo-icon"></i>nlp-hybrid-retriever-orchestrator</h4>
 </a>
 <span class="public">Public</span>
 </div>
@@ -630,7 +631,7 @@ Hybrid multi-retriever LLM orchestration system improving conversational memory 
 </div>
 
 <div class="project-footer">
-<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestration" target="_blank">
+<a href="https://github.com/bnithin0605/nlp-hybrid-retriever-orchestrator" target="_blank">
 <button>View Repo ↗</button>
 </a>
 </div>
@@ -799,7 +800,7 @@ contact_info.json
         <span class="bracket">}</span>
       </span>
     </div>
-<div class="terminal-output" id="mailOutput"></div>
+<div class="terminal-output" id="mailOutput" role="status"></div>
     <button type="submit" class="run-script">
       <span class="play">▶</span>
       RUN SCRIPT
@@ -1172,7 +1173,7 @@ const skills = [
 { name:"Git", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"},
 { name:"Linux", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"},
 { name:"Arduino", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg"},
-{ name:"AWS", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"},
+{ name:"AWS", url:"https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"},
 { name:"Figma", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"},
 { name:"Next.js", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
 { name:"GraphQL", url:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" },
@@ -1389,10 +1390,12 @@ ctx.font = "800 26px Inter, Arial, sans-serif";
 ctx.fillStyle=color;
 ctx.textAlign="center";
 
-ctx.fillText(text,128,40);
+/* dark outline sits directly behind the text */
 ctx.strokeStyle = "rgba(0,0,0,0.6)";
 ctx.lineWidth = 4;
-ctx.strokeText(text,192,60);
+ctx.lineJoin = "round";
+ctx.strokeText(text,128,40);
+ctx.fillText(text,128,40);
 
 return new THREE.CanvasTexture(canvas);
 
@@ -1571,9 +1574,28 @@ document.addEventListener("touchend", endDrag);
 // ANIMATION
 //////////////////////////////////////////////////////////////
 
+// The globe twirls with the scroll and only renders while it is on screen
+const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let globeVisible = true;
+let lastScrollY = window.scrollY;
+
+new IntersectionObserver(entries => {
+globeVisible = entries[0].isIntersecting;
+if(!globeVisible) document.body.style.cursor = "";
+}).observe(container);
+
+window.addEventListener("scroll", () => {
+const delta = window.scrollY - lastScrollY;
+lastScrollY = window.scrollY;
+if(!globeVisible || isDragging || calmMotion.matches) return;
+velocity.x = THREE.MathUtils.clamp(velocity.x + delta*0.00012, -0.06, 0.06);
+}, { passive:true });
+
 function animate(){
 
 requestAnimationFrame(animate);
+
+if(!globeVisible) return;
 
 if(!isDragging){
 
@@ -1733,6 +1755,7 @@ e.preventDefault();
 
 btn.classList.add("loading");
 btn.innerHTML = "EXECUTING...";
+output.classList.remove("show","error");
 
 const formData = new FormData(this);
 
@@ -1762,6 +1785,15 @@ form.reset();
 .catch((error)=>{
 
 console.log("EMAILJS ERROR >>>", error);
+
+btn.classList.remove("loading");
+btn.innerHTML = '<span class="play">▶</span> RUN SCRIPT';
+
+/* the typed message stays in the form so it can be sent again */
+output.innerHTML =
+'// Error: Message not sent ✖ Try again or email <a href="mailto:bnithin0605@gmail.com">bnithin0605@gmail.com</a>';
+
+output.classList.add("show","error");
 
 });
 
@@ -1868,5 +1900,8 @@ moveLeft();    // swipe right → go prev
 });
 
 </script>
+
+<script type="module" src="enhance.js"></script>
+<script type="module" src="glasses.js"></script>
 
 </body></html>

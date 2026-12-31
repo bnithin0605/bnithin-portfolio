@@ -1,0 +1,26 @@
+/* ==========================================================
+   ENHANCEMENT LAYER
+   Sits on top of index.css, together with enhance.js.
+   ========================================================== */
+
+/* Avatar rings turn with the scroll and rest at the original 35deg */
+.arc-orange,
+.avatar::before{
+  transform:rotate(calc(35deg + var(--arc, 0deg)));
+}
+
+/* Floating glasses: behind all content, never clickable, softened into the page */
+.glasses3d{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+  max-width:none;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.2s cubic-bezier(.23,1,.32,1);
+}
+
+.glasses3d.ready{
+  opacity:.95;
+}

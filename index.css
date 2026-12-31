@@ -2512,3 +2512,181 @@ display:none;
 }
 
 }
+
+/* ==========================================================
+   FULL-VIEWPORT SECTION NAVIGATION
+   Keeps each section as a distinct screen and centers its
+   content without changing the existing visual components.
+   ========================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  scroll-snap-type: y mandatory;
+}
+
+/* Each main content section gets its own full-screen stage. */
+#home,
+#about,
+#skills,
+#experience,
+#projects,
+#contact {
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 0;
+}
+
+/* Center the content area vertically and keep its width centered. */
+#about,
+#experience,
+#projects,
+#contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(48px, 7vh, 88px);
+  padding-bottom: clamp(48px, 7vh, 88px);
+}
+
+#about > .container,
+#experience > .container,
+#projects > .container,
+#contact > .container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Keep the About cards balanced around the center of the section. */
+.about-content {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(36px, 5vw, 90px);
+}
+
+.about-right {
+  min-width: 0;
+}
+
+/* Skills already has a fixed desktop height; let viewport sizing
+   control it while preserving its globe and drag interaction. */
+#skills {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(40px, 6vh, 72px);
+  padding-bottom: clamp(40px, 6vh, 72px);
+}
+
+#skills > .container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#skills .section-title {
+  margin-bottom: clamp(24px, 4vh, 60px);
+}
+
+#skills .globe-stage {
+  flex: 0 0 auto;
+}
+
+/* Center the timeline in its section; long timeline content is
+   allowed to extend naturally instead of being clipped. */
+#experience .timeline {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Give projects and contact a centered, consistent content width. */
+#projects .projects-layout,
+#contact .contact-layout {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#projects .projects-layout {
+  max-width: 1360px;
+}
+
+#contact .contact-layout {
+  max-width: 1200px;
+}
+
+/* The footer follows the contact stage, rather than appearing as
+   a partial preview at the bottom of the Contact screen. */
+.portfolio-footer {
+  scroll-snap-align: start;
+}
+
+/* Smaller screens: retain the existing stacked layouts and avoid
+   forcing tall content into a clipped viewport. */
+@media (max-width: 900px) {
+  html,
+  body {
+    scroll-snap-type: y proximity;
+  }
+
+  #about,
+  #skills,
+  #experience,
+  #projects,
+  #contact {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 56px;
+  }
+
+  #about > .container,
+  #experience > .container,
+  #projects > .container,
+  #contact > .container,
+  #skills > .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .about-content {
+    align-items: center;
+  }
+
+  #experience .timeline {
+    max-width: 100%;
+  }
+}
+
+/* On short desktop viewports, allow content to take the height it
+   needs; the next section still starts at a clean section boundary. */
+@media (min-width: 901px) and (max-height: 760px) {
+  #about,
+  #skills,
+  #experience,
+  #projects,
+  #contact {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}

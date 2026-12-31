@@ -962,8 +962,14 @@ navItems.forEach(item => {
 
 item.addEventListener("click", () => {
 
-document.getElementById(item.dataset.section)
-.scrollIntoView({behavior:"smooth"});
+const targetSection = document.getElementById(item.dataset.section);
+
+if (!targetSection) return;
+
+window.scrollTo({
+top: targetSection.getBoundingClientRect().top + window.scrollY,
+behavior: "smooth"
+});
 
 });
 

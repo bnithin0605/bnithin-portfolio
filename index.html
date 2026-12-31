@@ -833,7 +833,7 @@ contact_info.json
 
 <div class="scroll-track"></div>
 
-<div class="nav-item" data-section="home">
+<div class="nav-item active" data-section="home">
 <div class="dot"><i data-lucide="code"></i></div>
 <div class="tooltip">&gt; Home</div>
 </div>
@@ -930,49 +930,44 @@ type();
 
 const sections = document.querySelectorAll("section");
 const navItems = document.querySelectorAll(".nav-item");
-window.addEventListener("scroll", () => {
 
-let current = "";
-
-const scrollMiddle = window.scrollY + window.innerHeight / 2;
-
-sections.forEach(section => {
-
-const sectionTop = section.offsetTop;
-const sectionBottom = sectionTop + section.offsetHeight;
-
-if (scrollMiddle >= sectionTop && scrollMiddle <= sectionBottom) {
-current = section.id;
-}
-
-});
-
-navItems.forEach(item => {
-
-item.classList.remove("active");
-
-if (item.dataset.section === current) {
-item.classList.add("active");
-}
-
-});
+// Render the sidebar icons immediately; do not wait for the first scroll.
 lucide.createIcons();
-});
+
+function updateActiveNav() {
+  let current = "home";
+  const scrollMiddle = window.scrollY + window.innerHeight / 2;
+
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const sectionBottom = sectionTop + section.offsetHeight;
+
+    if (scrollMiddle >= sectionTop && scrollMiddle < sectionBottom) {
+      current = section.id;
+    }
+  });
+
+  navItems.forEach(item => {
+    item.classList.toggle("active", item.dataset.section === current);
+  });
+}
+
+// Set the correct active item as soon as the page loads, including deep links.
+updateActiveNav();
+window.addEventListener("load", updateActiveNav, { once: true });
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("resize", updateActiveNav);
+
 navItems.forEach(item => {
+  item.addEventListener("click", () => {
+    const targetSection = document.getElementById(item.dataset.section);
+    if (!targetSection) return;
 
-item.addEventListener("click", () => {
-
-const targetSection = document.getElementById(item.dataset.section);
-
-if (!targetSection) return;
-
-window.scrollTo({
-top: targetSection.getBoundingClientRect().top + window.scrollY,
-behavior: "smooth"
-});
-
-});
-
+    window.scrollTo({
+      top: targetSection.getBoundingClientRect().top + window.scrollY,
+      behavior: "smooth"
+    });
+  });
 });
     
 const container = document.getElementById("globe-container");
